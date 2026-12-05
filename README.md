@@ -114,13 +114,13 @@ Antes de começar, você precisa ter instalado:
 ### 1. Clone o repositório
 
 ```bash
-git clone URL_DO_SEU_REPOSITORIO
+git clone https://github.com/Raulnss/pegando_dados_em_nodejs.git
 ```
 
 ### 2. Entre na pasta do projeto
 
 ```bash
-cd nome-do-projeto
+cd pegando_dados_em_nodejs
 ```
 
 ### 3. Instale as dependências
