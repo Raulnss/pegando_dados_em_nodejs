@@ -1,80 +1,202 @@
-# Integração entre Front-end e Back-end com Node.js
+# 🚀 Integração entre Front-end e Back-end com Node.js
 
-Demonstração de comunicação entre Front-end e Back-end utilizando JavaScript, Node.js e Express, permitindo o envio de dados de um formulário e o recebimento de respostas do servidor em tempo real.
+## 📌 Sobre o Projeto
 
----
+Este projeto demonstra uma comunicação entre **Front-end e Back-end**, utilizando JavaScript para enviar dados de um formulário para um servidor desenvolvido com Node.js e Express.
 
-## Sobre o projeto
+A aplicação permite que o usuário preencha um formulário com nome, e-mail e senha. Após o envio, os dados são encaminhados ao servidor por meio de uma requisição HTTP POST.
 
-Este projeto demonstra a integração entre uma interface Front-end e um servidor Back-end desenvolvido com Node.js e Express.
+No Back-end, o servidor recebe os dados, processa a informação e retorna uma resposta em formato JSON contendo o e-mail recebido. Essa resposta é posteriormente exibida na interface do usuário.
 
-A aplicação possui um formulário com três campos: nome, e-mail e senha. Por meio do JavaScript, os dados preenchidos pelo usuário são enviados ao servidor utilizando a Fetch API e uma requisição HTTP POST.
+O objetivo principal é demonstrar, na prática, como funciona a comunicação entre cliente e servidor utilizando a Fetch API e o Express.
 
-No Back-end, o servidor recebe os dados, processa o e-mail informado e retorna uma resposta no formato JSON. Essa resposta é recebida pelo JavaScript e exibida dinamicamente na interface.
+## 🛠️ Tecnologias Utilizadas
 
-O projeto tem como objetivo explorar os fundamentos da comunicação entre cliente e servidor, utilizando tecnologias JavaScript tanto no Front-end quanto no Back-end.
+- **HTML5:** Estruturação da interface e do formulário.
+- **JavaScript:** Manipulação dos elementos da página e envio de requisições HTTP.
+- **Node.js:** Ambiente de execução JavaScript no Back-end.
+- **Express.js:** Framework utilizado para criação e gerenciamento do servidor.
+- **Fetch API:** Comunicação assíncrona entre Front-end e Back-end.
+- **JSON:** Formato utilizado para transportar os dados entre cliente e servidor.
+- **Nodemon:** Ferramenta para reinicialização automática do servidor durante o desenvolvimento.
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
 - Formulário para inserção de nome, e-mail e senha.
 - Captura dos dados utilizando JavaScript.
-- Envio das informações ao servidor por meio de requisições HTTP POST.
+- Envio das informações ao servidor por meio de uma requisição POST.
 - Recebimento e processamento dos dados utilizando Express.
-- Retorno de respostas no formato JSON.
+- Retorno de uma resposta no formato JSON.
 - Exibição dinâmica da resposta do servidor na interface.
 - Tratamento básico de erros durante a comunicação.
 
-## Tecnologias utilizadas
+## 🔄 Como Funciona?
 
-| Tecnologia | Aplicação |
-|---|---|
-| HTML5 | Estruturação da interface e do formulário. |
-| JavaScript | Manipulação do DOM e envio de requisições HTTP. |
-| Node.js | Ambiente de execução JavaScript no Back-end. |
-| Express.js | Criação e gerenciamento do servidor. |
-| Fetch API | Comunicação assíncrona entre Front-end e Back-end. |
-| JSON | Formato utilizado para transportar os dados. |
-| Nodemon | Reinicialização automática do servidor durante o desenvolvimento. |
+O funcionamento da aplicação segue um fluxo simples de comunicação entre cliente e servidor:
 
-## Arquitetura do projeto
+1. O usuário acessa a página inicial da aplicação.
+2. Preenche os campos de nome, e-mail e senha.
+3. Ao clicar no botão **Enviar Dados**, uma função JavaScript é executada.
+4. Os valores dos campos são organizados em um objeto JavaScript.
+5. A Fetch API envia os dados para a rota `/contact` por meio de uma requisição HTTP POST.
+6. O servidor Node.js, utilizando Express, recebe os dados através de `req.body`.
+7. O Back-end recupera o e-mail enviado e retorna uma resposta JSON.
+8. O JavaScript recebe a resposta e atualiza a interface, exibindo a mensagem retornada pelo servidor.
 
-A aplicação utiliza uma arquitetura simples de comunicação entre cliente e servidor.
+## 📊 Fluxo de Comunicação
 
 ```text
-+-------------------------------+
-|           FRONT-END           |
-|                               |
-|             HTML              |
-|          JavaScript           |
-|                               |
-| - Campo de nome               |
-| - Campo de e-mail             |
-| - Campo de senha              |
-| - Envio dos dados             |
-+---------------+---------------+
-                |
-                | Fetch API
-                | HTTP POST
-                |
-                v
-+-------------------------------+
-|           BACK-END            |
-|                               |
-|            Node.js            |
-|            Express            |
-|                               |
-| - Recebimento dos dados       |
-| - Processamento do e-mail     |
-| - Geração da resposta JSON    |
-+---------------+---------------+
-                |
-                | Resposta JSON
-                |
-                v
-+-------------------------------+
-|           FRONT-END           |
-|                               |
-| - Recebimento da resposta     |
-| - Atualização da interface    |
-| - Exibição da mensagem        |
-+-------------------------------+
+┌──────────────────────────┐
+│        FRONT-END         │
+│                          │
+│  Nome                    │
+│  E-mail                  │
+│  Senha                   │
+│                          │
+│  [ Enviar Dados ]        │
+└────────────┬─────────────┘
+             │
+             │ Fetch API
+             │ HTTP POST
+             ▼
+┌──────────────────────────┐
+│        BACK-END          │
+│                          │
+│       Node.js            │
+│       Express            │
+│                          │
+│    Rota /contact         │
+│                          │
+│    Recebe os dados       │
+│    Processa o e-mail     │
+└────────────┬─────────────┘
+             │
+             │ Resposta JSON
+             ▼
+┌──────────────────────────┐
+│        FRONT-END         │
+│                          │
+│   Recebe a resposta      │
+│   Atualiza a interface   │
+│                          │
+│   Exibe a mensagem       │
+└──────────────────────────┘
+```
+
+## 📂 Estrutura do Projeto
+
+```text
+📁 projeto/
+│
+├── 📄 index.html
+├── 📄 index.js
+├── 📄 package.json
+└── 📄 package-lock.json
+```
+
+| Arquivo | Descrição |
+|---|---|
+| `index.html` | Contém a interface e o formulário utilizado para enviar os dados. |
+| `index.js` | Implementa o servidor Node.js e a rota responsável por receber as informações. |
+| `package.json` | Gerencia as dependências e os scripts do projeto. |
+| `package-lock.json` | Registra as versões exatas das dependências instaladas. |
+
+## 💻 Como Executar o Projeto
+
+### Pré-requisitos
+
+Antes de começar, você precisa ter instalado:
+
+- [Node.js](https://nodejs.org/)
+- npm (geralmente instalado junto com o Node.js).
+- Um editor de código, como o [Visual Studio Code](https://code.visualstudio.com/).
+
+### 1. Clone o repositório
+
+```bash
+git clone URL_DO_SEU_REPOSITORIO
+```
+
+### 2. Entre na pasta do projeto
+
+```bash
+cd nome-do-projeto
+```
+
+### 3. Instale as dependências
+
+```bash
+npm install
+```
+
+### 4. Inicie o servidor
+
+```bash
+npm run app
+```
+
+O servidor será iniciado na porta `3000`.
+
+### 5. Acesse a aplicação
+
+Abra o navegador e acesse:
+
+```text
+http://localhost:3000
+```
+
+## 📡 Endpoint da API
+
+A aplicação possui uma rota responsável por receber os dados enviados pelo formulário.
+
+| Propriedade | Valor |
+|---|---|
+| **Rota** | `/contact` |
+| **Método HTTP** | `POST` |
+| **Formato** | `application/json` |
+
+### Exemplo de requisição
+
+```json
+{
+  "name": "João",
+  "email": "joao@email.com",
+  "senha": "12345678"
+}
+```
+
+### Exemplo de resposta
+
+```json
+{
+  "message": "Email joao@email.com recebido com sucesso!"
+}
+```
+
+## 🎯 Objetivo de Aprendizado
+
+Este projeto foi desenvolvido com o propósito de praticar conceitos fundamentais do desenvolvimento Web, especialmente:
+
+- Integração entre Front-end e Back-end.
+- Criação de servidores utilizando Node.js.
+- Utilização do framework Express.
+- Manipulação de requisições HTTP.
+- Envio e recebimento de dados utilizando JSON.
+- Comunicação assíncrona com a Fetch API.
+- Manipulação dinâmica do DOM.
+
+## 🔒 Observação sobre Segurança
+
+Este projeto possui finalidade educacional e demonstra conceitos básicos de comunicação entre cliente e servidor.
+
+Atualmente, os dados são recebidos pelo servidor sem autenticação, validação completa ou armazenamento em banco de dados. Além disso, a senha é transmitida sem criptografia própria da aplicação.
+
+Em aplicações reais, é fundamental implementar validação dos dados, comunicação HTTPS e armazenamento seguro de senhas utilizando algoritmos apropriados de hash.
+
+## 👨‍💻 Autor
+
+Desenvolvido como projeto de estudo para praticar integração entre JavaScript, Node.js e Express.
+
+---
+
+⭐ Se este projeto foi útil para seus estudos, considere deixar uma estrela no repositório!
